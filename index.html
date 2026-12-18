@@ -16,6 +16,25 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
+/* Animaciones */
+.btn,.sizes button,.galnav button{transition:transform .18s ease,box-shadow .18s ease,background-color .25s ease,color .25s ease}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn.mus:hover{box-shadow:5px 5px 0 #1d2321}
+.btn:active{transform:translate(2px,2px)}
+.btn.mus:active{box-shadow:0 0 0 #1d2321}
+.btn.line:hover{background:rgba(127,127,127,.12)}
+.sizes button:hover{transform:translateY(-2px)}
+.sizes button:active{transform:scale(.94)}
+.sizes button[aria-pressed=true]{animation:szPop .3s ease}
+.galnav button:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--line)}
+.galnav button:active{transform:scale(.92);box-shadow:none}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--line)}
+.price.flip{animation:priceFlip .45s ease}
+.card.bump{animation:cardBump .45s ease}
+@keyframes szPop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes priceFlip{0%{transform:translateY(0);opacity:1}35%{transform:translateY(-10px) scale(1.08);opacity:.4;color:var(--red)}100%{transform:none;opacity:1}}
+@keyframes cardBump{0%{transform:none}40%{transform:translateY(-6px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
@@ -465,12 +484,24 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   const btns=[...document.querySelectorAll('.sizes button')];
   const prices=[...document.querySelectorAll('.price[data-p]')];
   const fmt=n=>'$'+Number(n).toLocaleString('es-MX');
+  let anim=false;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pick=i=>{
     btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.i==i)));
-    prices.forEach(p=>{const v=p.dataset.p.split(',')[i];p.firstChild.nodeValue=fmt(v)+' '});
+    prices.forEach(p=>{
+      const to=+p.dataset.p.split(',')[i],from=+(p.firstChild.nodeValue.replace(/\D/g,''))||to;
+      if(from===to||!anim){p.firstChild.nodeValue=fmt(to)+' ';return}
+      const card=p.closest('.card');
+      p.classList.remove('flip');card&&card.classList.remove('bump');void p.offsetWidth;
+      p.classList.add('flip');card&&card.classList.add('bump');
+      const t0=performance.now(),dur=450;
+      const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+        p.firstChild.nodeValue=fmt(Math.round((from+(to-from)*e)/10)*10)+' ';
+        if(k<1)requestAnimationFrame(tick);else p.firstChild.nodeValue=fmt(to)+' '};
+      requestAnimationFrame(tick);
+    });
     try{localStorage.setItem('n4u-size',i)}catch(e){}
   };
-  btns.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.i)));
+  btns.forEach(b=>b.addEventListener('click',()=>{anim=!calm;pick(b.dataset.i)}));
   let saved=null;try{saved=localStorage.getItem('n4u-size')}catch(e){}
   if(saved!==null&&btns[saved])pick(saved);
   const gal=document.getElementById('gal');
