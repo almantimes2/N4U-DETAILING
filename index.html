@@ -378,8 +378,8 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
     <div>
       <p class="script">Aparta tu día</p>
       <h2 id="rs-t">Reserva con $100</h2>
-      <p class="sub">Elige tu servicio y el día que te acomoda, y aparta con $100 de anticipo pagando con tarjeta por Mercado Pago. Los $100 se descuentan del total el día del servicio.</p>
-      <ul class="pts"><li>Te confirmamos la hora por WhatsApp.</li><li>Pagas el resto al terminar, en efectivo o transferencia.</li><li>Aceptamos tarjeta de crédito y débito.</li></ul>
+      <p class="sub">Elige tu servicio, el día y la hora que te acomodan, y aparta con $100 de anticipo pagando con tarjeta por Mercado Pago. Los $100 se descuentan del total el día del servicio.</p>
+      <ul class="pts"><li>Te confirmamos tu cita por WhatsApp.</li><li>Pagas el resto al terminar, en efectivo o transferencia.</li><li>Aceptamos tarjeta de crédito y débito.</li></ul>
     </div>
     <div class="rform">
       <form id="resForm" novalidate>
@@ -400,9 +400,28 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
             <label>Tu WhatsApp<input id="rTel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="10 dígitos"></label>
           </div>
           <div class="two">
-            <label>Día que prefieres<input id="rDate" type="date" required></label>
-            <label>Colonia<input id="rCol" required maxlength="60"></label>
+            <label>Día<input id="rDate" type="date" required></label>
+            <label>Hora
+              <select id="rHora" required>
+                <option value="">Elige una</option>
+                <option value="9:00">9:00 am</option><option value="10:00">10:00 am</option><option value="11:00">11:00 am</option><option value="12:00">12:00 pm</option><option value="13:00">1:00 pm</option><option value="14:00">2:00 pm</option><option value="15:00">3:00 pm</option><option value="16:00">4:00 pm</option><option value="17:00">5:00 pm</option>
+              </select>
+            </label>
           </div>
+          <label>Calle y número<input id="rCalle" autocomplete="address-line1" required maxlength="80" placeholder="Ej. Av. Hidalgo 123"></label>
+          <div class="two">
+            <label>Colonia<input id="rCol" required maxlength="60"></label>
+            <label>Ciudad
+              <select id="rCiudad" required>
+                <option value="">Elige una</option>
+                <option>Gómez Palacio</option>
+                <option>Torreón</option>
+                <option>Lerdo</option>
+                <option>Otra</option>
+              </select>
+            </label>
+          </div>
+          <label>Referencias (opcional)<input id="rRefs" maxlength="100" placeholder="Entre calles, color de la casa"></label>
           <div class="total"><span>Anticipo para apartar</span><b>$100 MXN</b></div>
           <button class="btn mus" type="submit">Pagar $100 y apartar</button>
           <p class="msg" id="resMsg" role="status" aria-live="polite"></p>
@@ -472,8 +491,10 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   $('rDate').min=iso(d);
   let brick=null,mp=null,info=null;
+  const hora=v=>{if(!v)return'';const h=+v.split(':')[0];return((h+11)%12+1)+':00 '+(h<12?'am':'pm')};
+  const dom=()=>info.calle+', col. '+info.col+', '+info.ciudad+(info.refs?' ('+info.refs+')':'');
   const fecha=v=>{if(!v)return'';const [y,m,dd]=v.split('-');return new Date(+y,+m-1,+dd).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})};
-  const waLink=(paid,ref)=>'https://wa.me/'+WA+'?text='+encodeURIComponent((paid?'Hola, ya pagué el anticipo de $100 en la página de N4U Detailing.':'Hola, quiero apartar un servicio de N4U Detailing.')+'\nServicio: '+info.serv+'\nDía: '+fecha(info.date)+'\nNombre: '+info.name+'\nColonia: '+info.col+(ref?'\nFolio: '+ref:''));
+  const waLink=(paid,ref)=>'https://wa.me/'+WA+'?text='+encodeURIComponent((paid?'Hola, ya pagué el anticipo de $100 en la página de N4U Detailing.':'Hola, quiero apartar un servicio de N4U Detailing.')+'\nServicio: '+info.serv+'\nDía: '+fecha(info.date)+'\nHora: '+hora(info.hora)+'\nNombre: '+info.name+'\nDomicilio: '+dom()+(ref?'\nFolio: '+ref:''));
   const loadSdk=()=>new Promise((res,rej)=>{
     if(window.MercadoPago)return res();
     const sc=document.createElement('script');sc.src='https://sdk.mercadopago.com/js/v2';
@@ -483,11 +504,11 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   const fallback=t=>{mpMsg.textContent=t;mpMsg.className='msg err';mpWa.href=waLink(false);mpWa.hidden=false};
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    info={serv:$('rServ').value,name:$('rName').value.trim(),tel:$('rTel').value.replace(/\D/g,''),date:$('rDate').value,col:$('rCol').value.trim()};
-    const miss=!info.serv?'el servicio':!info.name?'tu nombre':info.tel.length<10?'tu WhatsApp de 10 dígitos':!info.date?'el día':info.date<$('rDate').min?'un día a partir de mañana':!info.col?'tu colonia':'';
+    info={serv:$('rServ').value,name:$('rName').value.trim(),tel:$('rTel').value.replace(/\D/g,''),date:$('rDate').value,hora:$('rHora').value,calle:$('rCalle').value.trim(),col:$('rCol').value.trim(),ciudad:$('rCiudad').value,refs:$('rRefs').value.trim()};
+    const miss=!info.serv?'el servicio':!info.name?'tu nombre':info.tel.length<10?'tu WhatsApp de 10 dígitos':!info.date?'el día':info.date<$('rDate').min?'un día a partir de mañana':!info.hora?'la hora':!info.calle?'tu calle y número':!info.col?'tu colonia':!info.ciudad?'tu ciudad':'';
     if(miss){msg.textContent='Falta '+miss+'.';msg.className='msg err';return}
     msg.textContent='';form.hidden=true;box.hidden=false;mpWa.hidden=true;
-    $('mpTitle').textContent=info.serv+' · '+fecha(info.date);
+    $('mpTitle').textContent=info.serv+' · '+fecha(info.date)+', '+hora(info.hora);
     mpMsg.className='msg';mpMsg.textContent='Cargando el pago con tarjeta…';
     const ref='n4u-'+Date.now();
     loadSdk().then(()=>{
@@ -500,7 +521,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
           onSubmit:(cf,extra)=>{
             mpMsg.className='msg';mpMsg.textContent='Procesando pago…';
             return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-              title:('Anticipo N4U · '+info.serv+' · '+info.date+' · '+info.name+' · '+info.tel+' · '+info.col).slice(0,200),
+              title:('Anticipo N4U · '+info.serv+' · '+info.date+' '+info.hora+' · '+info.name+' · '+info.tel+' · '+dom()).slice(0,200),
               unit_price:100,quantity:1,external_reference:ref,
               token:cf.token,payment_method_id:cf.payment_method_id,
               payment_type_id:extra&&extra.paymentTypeId,installments:cf.installments,
@@ -511,7 +532,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
               if(r.ok&&!/rejected|failed|cancel/i.test(st)){
                 if(brick){brick.unmount();brick=null}
                 box.hidden=true;ok.hidden=false;
-                $('okTxt').textContent='Recibimos tu anticipo de $100 para '+info.serv+' el '+fecha(info.date)+'. Folio '+ref+'. Mándanos tus datos por WhatsApp y te confirmamos la hora.';
+                $('okTxt').textContent='Recibimos tu anticipo de $100 para '+info.serv+' el '+fecha(info.date)+' a las '+hora(info.hora)+', en '+dom()+'. Folio '+ref+'. Mándanos este mensaje por WhatsApp y te confirmamos tu cita.';
                 $('okWa').href=waLink(true,ref);
               }else{mpMsg.className='msg err';mpMsg.textContent='No se pudo cobrar la tarjeta. Revisa los datos o prueba con otra.'}
             })
