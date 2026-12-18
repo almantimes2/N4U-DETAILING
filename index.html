@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N4U Detailing</title>
+<meta name="claude:search" content="Página de un negocio de detailing de autos y lavado de salas a domicilio con estilo vintage de garage. Muestra un emblema redondo, paquetes con precios por tamaño de vehículo, precios de salas, promoción de apertura, zona de servicio, galería de antes y después y contacto por WhatsApp. Colores azul petróleo, crema, mostaza y rojo cereza, con letra cursiva retro, como letrero de garage antiguo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Yellowtail&family=Oswald:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--green:#1d4a57;--green2:#143a45;--mus:#e0a526;--red:#c8372d;--paper:#f4ecd8;
+--bg:light-dark(#f4ecd8,#0c222a);--ink:light-dark(#1d2321,#f1e8d2);--soft:light-dark(#55605b,#b9c7bf);
+--card:light-dark(#fbf6ea,#13323d);--line:light-dark(#d8c9a5,#2a4f5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font-family:Oswald,sans-serif;font-weight:600;font-size:15px;color:var(--red);margin-bottom:10px}
+.script{font-family:Yellowtail,cursive;font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1;color:var(--red);margin-bottom:6px}
+.hero .script,.cta .script,.salas .script{color:var(--mus)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:6px;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.btn.mus{background:var(--mus);color:#1d2321;border-color:#1d2321;box-shadow:3px 3px 0 #1d2321}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+
+nav{position:sticky;top:0;z-index:10;background:var(--green2);color:var(--paper);padding:10px max(5vw,16px);border-bottom:3px solid var(--mus)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Alfa Slab One",serif;font-size:22px}
+.brand small{font:400 24px Yellowtail,cursive;color:var(--mus);margin-left:2px}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;font-family:Oswald,sans-serif;font-weight:500}
+nav ul a{text-decoration:none;opacity:.9}
+nav ul a:hover{opacity:1;text-decoration:underline}
+@media(max-width:720px){nav ul{display:none}nav .btn{margin-left:auto;min-height:40px;font-size:16px;padding:0 16px}}
+
+.hero{background:var(--green);color:var(--paper);background-image:radial-gradient(circle at 75% 45%,#275f6e 0,transparent 55%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero .kick{color:var(--mus)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);margin-top:18px;max-width:36ch;color:#e6dcc2}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.chip{border:1px dashed rgba(244,236,216,.5);border-radius:4px;padding:5px 12px;font-size:14px}
+.emblem{width:min(100%,460px);justify-self:center;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.25))}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.emblem{order:-1;width:min(78%,360px)}}
+
+.promo{background:var(--mus);color:#1d2321;border-block:3px solid #1d2321}
+.promo .wrap{display:flex;gap:16px 40px;align-items:center;flex-wrap:wrap}
+.promo h2{font-size:clamp(26px,3.4vw,38px)}
+.promo .deals{display:flex;gap:14px 36px;flex-wrap:wrap;flex:1}
+.deal b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:32px;line-height:1}
+.deal s{opacity:.65;font-size:15px}
+.promo small{display:block;width:100%;font-size:14px}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.about p.sub{color:var(--soft);margin-top:14px;max-width:44ch;font-size:17px}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.perks{grid-template-columns:minmax(0,1fr)}}
+.perk{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:20px}
+.perk h3{font-size:19px;margin-bottom:6px;color:light-dark(var(--green),var(--mus))}
+.perk p{color:var(--soft);font-size:15px}
+
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head p{color:var(--soft);max-width:52ch}
+.sizes{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:5px;flex-wrap:wrap}
+.sizes button{min-height:44px;padding:0 16px;border-radius:5px;border:0;background:transparent;color:var(--ink);font:500 16px Oswald,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.pk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pk{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card.top{background:var(--green);color:var(--paper);border-color:#1d2321;box-shadow:5px 5px 0 var(--mus)}
+.card.top .tag{background:var(--mus);color:#1d2321}
+.tag{align-self:flex-start;font:600 13px Oswald,sans-serif;border-radius:4px;padding:3px 10px;background:light-dark(#efe1bd,#1c4a47)}
+.price{font-family:"Alfa Slab One",serif;font-size:40px;line-height:1}
+.price small{font:500 14px "Work Sans",sans-serif;opacity:.75}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.card .time{font-size:14px;opacity:.75;margin-top:auto}
+
+.salas{background:var(--green2);color:var(--paper)}
+.salas .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.salas .wrap{grid-template-columns:minmax(0,1fr)}}
+.salas p.sub{color:#d9ceb2;margin-top:14px;max-width:44ch}
+.rows{background:rgba(244,236,216,.06);border:2px solid rgba(244,236,216,.2);border-radius:8px;padding:6px 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(244,236,216,.25)}
+.row:last-child{border-bottom:0}
+.row b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;white-space:nowrap;color:var(--mus)}
+.row span small{display:block;opacity:.7;font-size:13px}
+
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ex div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:14px 16px}
+.ex b{white-space:nowrap}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:4px solid var(--red);padding-top:14px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--soft)}
+
+.zona{background:light-dark(#eadbb6,#112d37)}
+.zona .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.zona .wrap{grid-template-columns:minmax(0,1fr)}}
+.towns{display:grid;gap:10px}
+.town{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:8px;padding:14px 16px;border:2px solid var(--line)}
+.town b{color:light-dark(var(--green),var(--mus))}
+
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.ba{flex:0 0 min(420px,85%);scroll-snap-align:start;background:var(--card);border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.ba .pair{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:4/3}
+.ba .pair div{display:grid;place-items:center;font:600 15px Oswald,sans-serif;text-align:center;padding:10px}
+.ba .pair .a{background:light-dark(#cdbb98,#3a3428);color:#4d3f27}
+.ba .pair .d{background:light-dark(#bcd8d2,#14504c);color:light-dark(#0f4c4a,#d9efe9)}
+:root[data-theme=dark] .ba .pair .a{color:#d8c9a8}
+.ba p{padding:12px 16px;font-size:15px}
+.galnav{display:flex;gap:8px}
+.galnav button{width:44px;height:44px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+
+details{border-bottom:1px dashed var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{margin-top:8px;color:var(--soft);max-width:70ch}
+
+.res .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.res .wrap{grid-template-columns:minmax(0,1fr)}}
+.res .sub{color:var(--soft);margin-top:12px;max-width:44ch}
+.res ul.pts{margin:16px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--soft)}
+.rform{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:22px;display:grid;gap:14px;box-shadow:5px 5px 0 var(--mus)}
+.rform .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.rform .two{grid-template-columns:minmax(0,1fr)}}
+.rform label{display:grid;gap:6px;font-family:Oswald,sans-serif;font-weight:500;font-size:15px}
+.rform input,.rform select{font:16px "Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;min-height:46px;padding:8px 12px;width:100%}
+.rform input:focus-visible,.rform select:focus-visible{outline:3px solid var(--mus);outline-offset:1px}
+.rform .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:12px;font-family:Oswald,sans-serif;font-weight:600;font-size:18px}
+.rform .total b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:26px;color:var(--red)}
+.rform .msg{font-size:14px;color:var(--soft);min-height:1.2em}
+.rform .msg.err{color:var(--red)}
+#mpBox[hidden],#resOk[hidden],#resForm[hidden]{display:none}
+#resOk{text-align:center;display:grid;gap:12px;justify-items:center}
+#resOk h3{color:var(--green)}
+:root[data-theme=dark] #resOk h3{color:var(--mus)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #resOk h3{color:var(--mus)}}
+.cta{background:var(--green);color:var(--paper);text-align:center;background-image:radial-gradient(circle at 50% 0,#275f6e 0,transparent 60%)}
+.cta .kick{color:var(--mus)}
+.cta p{color:#e6dcc2;margin:14px auto 0;max-width:46ch}
+.cta .wa{font-family:"Alfa Slab One",serif;font-size:clamp(26px,3.4vw,36px);margin-top:18px;color:var(--mus)}
+.cta .wa a{text-decoration:none}
+footer{background:#0a1c23;color:#b9c7bf;font-size:14px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="N4U Detailing, inicio">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d4a57" stroke="#f4ecd8" stroke-width="3"/><circle cx="32" cy="32" r="25" fill="none" stroke="#e0a526" stroke-width="1.5"/><text x="32" y="39" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="19" fill="#f4ecd8">N<tspan fill="#e0a526">4</tspan>U</text></svg>
+      <span>N4U <small>Detailing</small></span>
+    </a>
+    <ul>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#paquetes">Autos</a></li>
+      <li><a href="#salas">Salas</a></li>
+      <li><a href="#zona">Zona</a></li>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#reservar">Reservar</a></li>
+    </ul>
+    <a class="btn mus" href="#contacto">Agendar</a>
+  </div>
+</nav>
+
+<header class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="kick">Detailing a domicilio · La Laguna · Desde 2026</p>
+      <p class="script">Bienvenido a N4U</p>
+      <h1>Para los que cuidan lo suyo</h1>
+      <p class="lead">Detailing de autos y lavado de salas a domicilio en Gómez Palacio, Torreón y Lerdo. A mano, con calma y con máquina de inyección y succión, como se hacen las cosas bien.</p>
+      <div class="ctas">
+        <a class="btn mus" href="https://wa.me/526145137488?text=Hola%2C%20quiero%20agendar%20un%20servicio%20de%20N4U%20Detailing" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+        <a class="btn line" href="#paquetes">Ver precios</a>
+      </div>
+      <div class="chips">
+        <span class="chip">Vamos a tu casa u oficina</span>
+        <span class="chip">Lavado a mano, con cubeta</span>
+        <span class="chip">Fotos de antes y después</span>
+      </div>
+    </div>
+    <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Emblema de N4U Detailing, La Laguna, desde 2026">
+      <defs>
+        <path id="top" d="M70 200 A130 130 0 0 1 330 200"/>
+        <path id="bot" d="M62 200 A138 138 0 0 0 338 200"/>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="#f4ecd8"/>
+      <circle cx="200" cy="200" r="178" fill="#143a45"/>
+      <circle cx="200" cy="200" r="170" fill="none" stroke="#e0a526" stroke-width="3"/>
+      <circle cx="200" cy="200" r="104" fill="#1d4a57" stroke="#f4ecd8" stroke-width="4"/>
+      <circle cx="200" cy="200" r="96" fill="none" stroke="#e0a526" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text font-family="Oswald,sans-serif" font-weight="600" font-size="28" letter-spacing="6" fill="#f4ecd8"><textPath href="#top" startOffset="50%" text-anchor="middle">LA LAGUNA</textPath></text>
+      <text font-family="Oswald,sans-serif" font-weight="600" font-size="26" letter-spacing="8" fill="#e0a526"><textPath href="#bot" startOffset="50%" text-anchor="middle">EST. 2026</textPath></text>
+      <g fill="#c8372d"><path d="M52 200l6-14 6 14-6 14z"/><path d="M336 200l6-14 6 14-6 14z"/></g>
+      <rect x="92" y="186" width="216" height="46" fill="#c8372d" stroke="#1d2321" stroke-width="3" transform="rotate(-4 200 209)"/>
+      <text x="200" y="226" text-anchor="middle" font-family="Yellowtail,cursive" font-size="40" fill="#f4ecd8" transform="rotate(-4 200 209)">Detailing</text>
+      <text x="200" y="178" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="74" fill="#f4ecd8">N<tspan fill="#e0a526">4</tspan>U</text>
+      <g fill="#e0a526"><path d="M200 252l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M168 262l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><path d="M232 262l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="promo band" aria-labelledby="promo-t">
+  <div class="wrap">
+    <h2 id="promo-t">Promo de apertura</h2>
+    <div class="deals">
+      <div class="deal"><b>$550</b>Detallado completo de auto <s>$650</s></div>
+      <div class="deal"><b>$499</b>Sala 3-2 <s>$550</s></div>
+      <div class="deal"><b>$1,000</b>Auto + sala 3-2 <s>$1,200</s></div>
+    </div>
+    <small>Válida hasta el 31 de enero de 2027 en autos chicos y salas de tela.</small>
+  </div>
+</section>
+
+<section class="about band" id="nosotros" aria-labelledby="cl-t">
+  <div class="wrap">
+    <div>
+      <p class="script">Somos N4U</p>
+      <h2 id="cl-t">Aquí no eres un cliente más</h2>
+      <p class="sub">N4U nació en La Laguna para la gente que se fija en los detalles. Quien nos abre la puerta de su casa nos confía lo suyo, y lo cuidamos como si fuera nuestro.</p>
+    </div>
+    <div class="perks">
+      <div class="perk"><h3>Hecho a mano, como antes</h3><p>Lavado con cubeta y guante, y asientos con inyección y succión. Sin prisas y sin máquinas de rodillo.</p></div>
+      <div class="perk"><h3>Te tratamos por tu nombre</h3><p>Te atiende la misma gente cada vez, y te decimos antes de empezar si algo cambia el precio.</p></div>
+      <div class="perk"><h3>Somos de aquí</h3><p>Trabajamos en Gómez Palacio, Torreón y Lerdo, para vecinos de La Laguna.</p></div>
+      <div class="perk"><h3>Recomiéndanos</h3><p>Recomienda a alguien y te damos $100 de descuento en tu siguiente servicio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="paquetes" aria-labelledby="pk-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="script">Para tu auto</p>
+        <h2 id="pk-t">Paquetes</h2>
+        <p style="margin-top:10px">Elige el tamaño de tu vehículo para ver el precio. Vamos a tu casa con todo el equipo.</p>
+      </div>
+      <div class="sizes" role="group" aria-label="Tamaño del vehículo">
+        <button type="button" id="sz0" data-i="0" aria-pressed="true">Auto</button>
+        <button type="button" id="sz1" data-i="1" aria-pressed="false">SUV o pickup</button>
+        <button type="button" id="sz2" data-i="2" aria-pressed="false">Camioneta 3 filas</button>
+      </div>
+    </div>
+    <div class="pk">
+      <article class="card">
+        <span class="tag">Mantenimiento</span>
+        <h3>Express</h3>
+        <div class="price" data-p="220,270,320">$220 <small>MXN</small></div>
+        <ul><li>Lavado exterior</li><li>Rines, llantas y vidrios</li><li>Aspirado de interior</li><li>Limpieza de tablero</li></ul>
+        <p class="time">Cerca de 1 hora</p>
+      </article>
+      <article class="card top">
+        <span class="tag">El más pedido</span>
+        <h3>Detallado completo</h3>
+        <div class="price" data-p="650,800,950">$650 <small>MXN</small></div>
+        <ul><li>Shampoo con cera</li><li>Lavado de asientos y alfombra con inyección y succión</li><li>Tapetes, puertas, tablero y consola</li><li>Vidrios por dentro</li><li>Cajuela aspirada y aroma</li></ul>
+        <p class="time">De 2 a 3 horas</p>
+      </article>
+      <article class="card">
+        <span class="tag">Como nuevo</span>
+        <h3>N4U total</h3>
+        <div class="price" data-p="900,1100,1300">$900 <small>MXN</small></div>
+        <ul><li>Todo el detallado completo</li><li>Llantas negras y plásticos hidratados</li><li>Cera rápida de brillo</li><li>Restauración de faros</li></ul>
+        <p class="time">De 3 a 4 horas</p>
+      </article>
+    </div>
+    <p class="note">Si el auto viene con mucho lodo, pelo de mascota o manchas muy viejas, te avisamos antes de empezar si cambia el precio.</p>
+  </div>
+</section>
+
+<section class="salas band" id="salas" aria-labelledby="sl-t">
+  <div class="wrap">
+    <div>
+      <p class="script">Para tu casa</p>
+      <h2 id="sl-t">Lavado de salas a domicilio</h2>
+      <p class="sub">Inyectamos agua con jabón para telas y la succionamos con la misma máquina, así sale la mugre de adentro y no solo la de encima. La sala queda húmeda y seca en unas horas, según el clima y la tela.</p>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn mus" href="https://wa.me/526145137488?text=Hola%2C%20quiero%20cotizar%20el%20lavado%20de%20mi%20sala" target="_blank" rel="noopener">Cotizar mi sala</a>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Sillón individual</span><b>$180</b></div>
+      <div class="row"><span>Love seat (2 plazas)</span><b>$280</b></div>
+      <div class="row"><span>Sofá de 3 plazas</span><b>$350</b></div>
+      <div class="row"><span>Sala 3-2</span><b>$550</b></div>
+      <div class="row"><span>Sala 3-2-1</span><b>$650</b></div>
+      <div class="row"><span>Sala esquinera o en L<small>Según tamaño y cojines sueltos</small></span><b>desde $700</b></div>
+      <div class="row"><span>Silla de comedor<small>Con respaldo, $70</small></span><b>$50</b></div>
+      <div class="row"><span>Colchón<small>Individual, matrimonial o queen y king</small></span><b>$300 a $450</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ex-t">
+  <div class="wrap">
+    <h2 id="ex-t" style="margin-bottom:22px">Extras para tu auto</h2>
+    <div class="ex">
+      <div><span>Pulido de faros (par)</span><b>$299</b></div>
+      <div><span>Asientos de piel, limpieza e hidratación</span><b>$200</b></div>
+      <div><span>Plásticos exteriores renovados</span><b>$150</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="cm-t">
+  <div class="wrap">
+    <h2 id="cm-t">Así funciona</h2>
+    <div class="steps">
+      <div class="step"><h3>Nos escribes</h3><p>Mándanos por WhatsApp una foto del auto o la sala y tu colonia. Te damos el precio y el horario.</p></div>
+      <div class="step"><h3>Llegamos a tu casa</h3><p>Solo necesitamos una llave de agua y un contacto de luz cerca. Traemos máquina, productos y herramienta.</p></div>
+      <div class="step"><h3>Te lo entregamos impecable</h3><p>Revisas el trabajo con nosotros y pagas al final, en efectivo o transferencia. Si apartaste en línea, se descuentan tus $100.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="zona band" id="zona" aria-labelledby="zn-t">
+  <div class="wrap">
+    <div>
+      <h2 id="zn-t">Dónde trabajamos</h2>
+      <p style="margin-top:12px;color:var(--soft)">Vamos a tu casa, oficina o negocio en la zona urbana de La Laguna. Agenda con un día de anticipación para asegurar tu lugar.</p>
+    </div>
+    <div class="towns">
+      <div class="town"><span>Gómez Palacio</span><b>Sin costo de traslado</b></div>
+      <div class="town"><span>Torreón</span><b>Sin costo de traslado</b></div>
+      <div class="town"><span>Lerdo</span><b>Sin costo de traslado</b></div>
+      <div class="town"><span>Matamoros y fuera de la mancha urbana</span><b>+$100</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trabajos" aria-labelledby="tr-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="tr-t">Antes y después</h2>
+      <div class="galnav"><button type="button" id="gprev" aria-label="Anterior">‹</button><button type="button" id="gnext" aria-label="Siguiente">›</button></div>
+    </div>
+    <div class="gal" id="gal">
+      <div class="ba"><div class="pair"><div class="a">Foto de antes</div><div class="d">Foto de después</div></div><p>Asientos de tela, detallado completo</p></div>
+      <div class="ba"><div class="pair"><div class="a">Foto de antes</div><div class="d">Foto de después</div></div><p>Alfombra y tapetes</p></div>
+      <div class="ba"><div class="pair"><div class="a">Foto de antes</div><div class="d">Foto de después</div></div><p>Sala 3-2 de tela</p></div>
+      <div class="ba"><div class="pair"><div class="a">Foto de antes</div><div class="d">Foto de después</div></div><p>Exterior y llantas</p></div>
+    </div>
+    <p class="note">Espacios listos para tus fotos de trabajos reales.</p>
+  </div>
+</section>
+
+<section class="band" id="preguntas" aria-labelledby="fq-t" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <h2 id="fq-t" style="margin-bottom:10px">Preguntas frecuentes</h2>
+    <details><summary>¿Cuánto tarda en secar?</summary><p>Los asientos y las salas quedan húmedos y secan en unas horas, según el clima y la tela. En días de calor suele ser más rápido. Te recomendamos dejar las ventanas del auto un poco abiertas.</p></details>
+    <details><summary>¿Qué necesito tener en casa?</summary><p>Una llave de agua y un contacto de luz a unos metros del auto o la sala. Nosotros llevamos todo lo demás.</p></details>
+    <details><summary>¿Se quitan todas las manchas?</summary><p>La mayoría sí. Algunas manchas viejas de tinta, óxido o cloro pueden aclarar sin desaparecer por completo; si vemos una así, te lo decimos antes de empezar.</p></details>
+    <details><summary>¿Lavan salas de piel o de gamuza?</summary><p>Las de piel se limpian e hidratan en lugar de lavarse con agua. Para gamuza y telas delicadas, mándanos foto de la etiqueta y te decimos si se puede.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>Puedes apartar tu día con $100 de anticipo con tarjeta en esta página. El resto lo pagas al terminar el servicio, en efectivo o por transferencia, y se te descuentan los $100.</p></details>
+  </div>
+</section>
+
+<section class="res band" id="reservar" aria-labelledby="rs-t">
+  <div class="wrap">
+    <div>
+      <p class="script">Aparta tu día</p>
+      <h2 id="rs-t">Reserva con $100</h2>
+      <p class="sub">Elige tu servicio y el día que te acomoda, y aparta con $100 de anticipo pagando con tarjeta por Mercado Pago. Los $100 se descuentan del total el día del servicio.</p>
+      <ul class="pts"><li>Te confirmamos la hora por WhatsApp.</li><li>Pagas el resto al terminar, en efectivo o transferencia.</li><li>Aceptamos tarjeta de crédito y débito.</li></ul>
+    </div>
+    <div class="rform">
+      <form id="resForm" novalidate>
+        <div style="display:grid;gap:14px">
+          <label>Servicio
+            <select id="rServ" required>
+              <option value="">Elige uno</option>
+              <option>Express</option>
+              <option>Detallado completo</option>
+              <option>N4U total</option>
+              <option>Lavado de sala</option>
+              <option>Lavado de colchón</option>
+              <option>Auto y sala</option>
+            </select>
+          </label>
+          <div class="two">
+            <label>Tu nombre<input id="rName" autocomplete="name" required maxlength="60"></label>
+            <label>Tu WhatsApp<input id="rTel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="10 dígitos"></label>
+          </div>
+          <div class="two">
+            <label>Día que prefieres<input id="rDate" type="date" required></label>
+            <label>Colonia<input id="rCol" required maxlength="60"></label>
+          </div>
+          <div class="total"><span>Anticipo para apartar</span><b>$100 MXN</b></div>
+          <button class="btn mus" type="submit">Pagar $100 y apartar</button>
+          <p class="msg" id="resMsg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div id="mpBox" hidden>
+        <div class="total" style="border-top:0;padding-top:0"><span id="mpTitle">Anticipo</span><b>$100 MXN</b></div>
+        <div id="cardPaymentBrick_container" style="margin-top:10px"></div>
+        <p class="msg" id="mpMsg" role="status" aria-live="polite"></p>
+        <button class="btn line" type="button" id="mpBack" style="margin-top:6px">Cambiar mis datos</button>
+        <a class="btn mus" id="mpWa" hidden target="_blank" rel="noopener" style="margin-top:6px">Apartar por WhatsApp</a>
+      </div>
+      <div id="resOk" hidden>
+        <h3>¡Tu día quedó apartado!</h3>
+        <p id="okTxt">Recibimos tu anticipo de $100.</p>
+        <a class="btn mus" id="okWa" target="_blank" rel="noopener">Mandar mis datos por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta band" id="contacto" aria-labelledby="ct-t">
+  <div class="wrap">
+    <p class="script">Te esperamos</p>
+    <h2 id="ct-t">Agenda tu servicio</h2>
+    <p>Mándanos una foto de tu auto o sala y tu colonia, y te respondemos con precio y horario.</p>
+    <div class="wa">WhatsApp: <a href="https://wa.me/526145137488" target="_blank" rel="noopener">614 513 7488</a></div>
+    <a class="btn mus" style="margin-top:24px" href="https://wa.me/526145137488?text=Hola%2C%20quiero%20agendar%20un%20servicio%20de%20N4U%20Detailing" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>N4U Detailing · Autos y salas a domicilio en La Laguna · WhatsApp 614 513 7488</span>
+    <span>Facebook · Instagram · TikTok: @n4udetailing</span>
+  </div>
+</footer>
+
+<script>
+{
+  const btns=[...document.querySelectorAll('.sizes button')];
+  const prices=[...document.querySelectorAll('.price[data-p]')];
+  const fmt=n=>'$'+Number(n).toLocaleString('es-MX');
+  const pick=i=>{
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.i==i)));
+    prices.forEach(p=>{const v=p.dataset.p.split(',')[i];p.firstChild.nodeValue=fmt(v)+' '});
+    try{localStorage.setItem('n4u-size',i)}catch(e){}
+  };
+  btns.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.i)));
+  let saved=null;try{saved=localStorage.getItem('n4u-size')}catch(e){}
+  if(saved!==null&&btns[saved])pick(saved);
+  const gal=document.getElementById('gal');
+  const step=d=>{const w=gal.querySelector('.ba').offsetWidth+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
+  document.getElementById('gprev').addEventListener('click',()=>step(-1));
+  document.getElementById('gnext').addEventListener('click',()=>step(1));
+  gal.tabIndex=0;
+  gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+
+{
+  const MP_KEY='APP_USR-7b5fee35-2932-4071-9ae9-6f8e2dedfc3c';
+  const API='https://dogfriends-shop-backend.vercel.app/api/create-order';
+  const WA='526145137488';
+  const $=id=>document.getElementById(id);
+  const form=$('resForm'),box=$('mpBox'),ok=$('resOk'),msg=$('resMsg'),mpMsg=$('mpMsg'),mpWa=$('mpWa');
+  const d=new Date();d.setDate(d.getDate()+1);
+  const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  $('rDate').min=iso(d);
+  let brick=null,mp=null,info=null;
+  const fecha=v=>{if(!v)return'';const [y,m,dd]=v.split('-');return new Date(+y,+m-1,+dd).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})};
+  const waLink=(paid,ref)=>'https://wa.me/'+WA+'?text='+encodeURIComponent((paid?'Hola, ya pagué el anticipo de $100 en la página de N4U Detailing.':'Hola, quiero apartar un servicio de N4U Detailing.')+'\nServicio: '+info.serv+'\nDía: '+fecha(info.date)+'\nNombre: '+info.name+'\nColonia: '+info.col+(ref?'\nFolio: '+ref:''));
+  const loadSdk=()=>new Promise((res,rej)=>{
+    if(window.MercadoPago)return res();
+    const sc=document.createElement('script');sc.src='https://sdk.mercadopago.com/js/v2';
+    sc.onload=()=>window.MercadoPago?res():rej();sc.onerror=rej;document.head.appendChild(sc);
+    setTimeout(()=>window.MercadoPago||rej(),12000);
+  });
+  const fallback=t=>{mpMsg.textContent=t;mpMsg.className='msg err';mpWa.href=waLink(false);mpWa.hidden=false};
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    info={serv:$('rServ').value,name:$('rName').value.trim(),tel:$('rTel').value.replace(/\D/g,''),date:$('rDate').value,col:$('rCol').value.trim()};
+    const miss=!info.serv?'el servicio':!info.name?'tu nombre':info.tel.length<10?'tu WhatsApp de 10 dígitos':!info.date?'el día':info.date<$('rDate').min?'un día a partir de mañana':!info.col?'tu colonia':'';
+    if(miss){msg.textContent='Falta '+miss+'.';msg.className='msg err';return}
+    msg.textContent='';form.hidden=true;box.hidden=false;mpWa.hidden=true;
+    $('mpTitle').textContent=info.serv+' · '+fecha(info.date);
+    mpMsg.className='msg';mpMsg.textContent='Cargando el pago con tarjeta…';
+    const ref='n4u-'+Date.now();
+    loadSdk().then(()=>{
+      if(!mp)mp=new MercadoPago(MP_KEY,{locale:'es-MX'});
+      if(brick){brick.unmount();brick=null}
+      return mp.bricks().create('cardPayment','cardPaymentBrick_container',{
+        initialization:{amount:100},
+        callbacks:{
+          onReady:()=>{mpMsg.textContent=''},
+          onSubmit:(cf,extra)=>{
+            mpMsg.className='msg';mpMsg.textContent='Procesando pago…';
+            return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+              title:('Anticipo N4U · '+info.serv+' · '+info.date+' · '+info.name+' · '+info.tel+' · '+info.col).slice(0,200),
+              unit_price:100,quantity:1,external_reference:ref,
+              token:cf.token,payment_method_id:cf.payment_method_id,
+              payment_type_id:extra&&extra.paymentTypeId,installments:cf.installments,
+              payer_email:cf.payer&&cf.payer.email})})
+            .then(r=>r.json().then(data=>({ok:r.ok,data})))
+            .then(r=>{
+              const st=r.data&&(r.data.status||'');
+              if(r.ok&&!/rejected|failed|cancel/i.test(st)){
+                if(brick){brick.unmount();brick=null}
+                box.hidden=true;ok.hidden=false;
+                $('okTxt').textContent='Recibimos tu anticipo de $100 para '+info.serv+' el '+fecha(info.date)+'. Folio '+ref+'. Mándanos tus datos por WhatsApp y te confirmamos la hora.';
+                $('okWa').href=waLink(true,ref);
+              }else{mpMsg.className='msg err';mpMsg.textContent='No se pudo cobrar la tarjeta. Revisa los datos o prueba con otra.'}
+            })
+            .catch(()=>{mpMsg.className='msg err';mpMsg.textContent='Error de conexión. Intenta de nuevo.'});
+          },
+          onError:err=>{console.error(err);fallback('Hubo un problema con el formulario de pago. Puedes apartar por WhatsApp.')}
+        }
+      }).then(c=>{brick=c});
+    }).catch(()=>fallback('El pago en línea no está disponible aquí. Aparta por WhatsApp y te pasamos los datos para el anticipo.'));
+  });
+  $('mpBack').addEventListener('click',()=>{if(brick){brick.unmount();brick=null}box.hidden=true;form.hidden=false});
+}
+</script>
+</body>
+</html>
