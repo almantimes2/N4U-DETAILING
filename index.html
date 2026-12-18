@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N4U Detailing</title>
+<meta name="description" content="Detailing de autos y lavado de salas a domicilio en Gómez Palacio, Torreón y Lerdo. Aparta tu día con $100.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="N4U Detailing">
+<meta property="og:title" content="N4U Detailing · Autos y salas a domicilio en La Laguna">
+<meta property="og:description" content="Detailing de autos y lavado de salas a domicilio en Gómez Palacio, Torreón y Lerdo. Aparta tu día con $100.">
+<meta property="og:url" content="https://almantimes2.github.io/N4U-DETAILING/">
+<meta property="og:image" content="https://almantimes2.github.io/N4U-DETAILING/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icono.png">
+<meta name="theme-color" content="#1D4A57">
 <meta name="claude:search" content="Página de un negocio de detailing de autos y lavado de salas a domicilio con estilo vintage de garage. Muestra un emblema redondo, paquetes con precios por tamaño de vehículo, precios de salas, promoción de apertura, zona de servicio, galería de antes y después y contacto por WhatsApp. Colores azul petróleo, crema, mostaza y rojo cereza, con letra cursiva retro, como letrero de garage antiguo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +160,14 @@ nav ul a:hover{opacity:1;text-decoration:underline}
 .galnav{display:flex;gap:8px}
 .galnav button{width:44px;height:44px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
+.opis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.opi{margin:0;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:20px 22px}
+.opi blockquote{margin:0 0 12px;font-size:16px;line-height:1.5}
+.opi blockquote::before{content:"\201C";font-family:"Alfa Slab One",serif;color:var(--mus);font-size:30px;line-height:0;vertical-align:-10px;margin-right:4px}
+.opi figcaption{font-size:13px;color:var(--soft)}
+.opi.vacio{border-style:dashed;text-align:center;display:grid;gap:10px;justify-items:center}
+.opi.vacio .soft{color:var(--soft);font-size:14px}
+.rnote{font-size:13px;color:var(--soft);margin:4px 0 10px}
 
 details{border-bottom:1px dashed var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
@@ -382,6 +404,22 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   </div>
 </section>
 
+<section class="band" id="opiniones" aria-labelledby="op-t" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="op-t" style="margin-bottom:18px">Lo que dicen nuestros clientes</h2>
+    <div class="opis">
+      <!-- Para agregar una opinión, copia este bloque:
+      <figure class="opi"><blockquote>Texto de la opinión del cliente.</blockquote><figcaption>Nombre · Colonia · Servicio</figcaption></figure>
+      -->
+      <div class="opi vacio">
+        <p>Aquí van a ir las opiniones de nuestros primeros clientes.</p>
+        <p class="soft">¿Ya te atendimos? Cuéntanos cómo te fue.</p>
+        <a class="btn mus" href="https://wa.me/526145137488?text=Hola%2C%20quiero%20dejar%20mi%20opini%C3%B3n%20sobre%20mi%20servicio%20de%20N4U%20Detailing" target="_blank" rel="noopener">Dejar mi opinión por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="preguntas" aria-labelledby="fq-t" style="padding-top:0">
   <div class="wrap" style="max-width:860px">
     <h2 id="fq-t" style="margin-bottom:10px">Preguntas frecuentes</h2>
@@ -389,6 +427,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
     <details><summary>¿Qué necesito tener en casa?</summary><p>Una llave de agua y un contacto de luz a unos metros del auto o la sala. Nosotros llevamos todo lo demás.</p></details>
     <details><summary>¿Se quitan todas las manchas?</summary><p>La mayoría sí. Algunas manchas viejas de tinta, óxido o cloro pueden aclarar sin desaparecer por completo; si vemos una así, te lo decimos antes de empezar.</p></details>
     <details><summary>¿Lavan salas de piel o de gamuza?</summary><p>Las de piel se limpian e hidratan en lugar de lavarse con agua. Para gamuza y telas delicadas, mándanos foto de la etiqueta y te decimos si se puede.</p></details>
+    <details><summary>¿Y si necesito cancelar o cambiar mi cita?</summary><p>Avísanos por WhatsApp con 24 horas de anticipación y movemos tu cita o te regresamos tus $100. Con menos aviso, o si no estás a la hora, el anticipo no se regresa. Si llueve, la movemos sin costo.</p></details>
     <details><summary>¿Cómo se paga?</summary><p>Puedes apartar tu día con $100 de anticipo con tarjeta en esta página. El resto lo pagas al terminar el servicio, en efectivo o por transferencia, y se te descuentan los $100.</p></details>
   </div>
 </section>
@@ -399,7 +438,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
       <p class="script">Aparta tu día</p>
       <h2 id="rs-t">Reserva con $100</h2>
       <p class="sub">Elige tu servicio, el día y la hora que te acomodan, y aparta con $100 de anticipo pagando con tarjeta por Mercado Pago. Los $100 se descuentan del total el día del servicio.</p>
-      <ul class="pts"><li>Te confirmamos tu cita por WhatsApp.</li><li>Pagas el resto al terminar, en efectivo o transferencia.</li><li>Aceptamos tarjeta de crédito y débito.</li></ul>
+      <ul class="pts"><li>Te confirmamos la hora por WhatsApp, según la agenda del día.</li><li>Si cancelas o cambias tu cita con 24 horas de aviso, la movemos o te regresamos tus $100. Con menos aviso, o si no estás a la hora, el anticipo no se regresa.</li><li>Si llueve, movemos tu cita sin costo.</li><li>Pagas el resto al terminar, en efectivo o transferencia.</li><li>Aceptamos tarjeta de crédito y débito.</li></ul>
     </div>
     <div class="rform">
       <form id="resForm" novalidate>
@@ -443,6 +482,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
           </div>
           <label>Referencias (opcional)<input id="rRefs" maxlength="100" placeholder="Entre calles, color de la casa"></label>
           <div class="total"><span>Anticipo para apartar</span><b>$100 MXN</b></div>
+          <p class="rnote">La hora queda apartada hasta que te la confirmemos por WhatsApp. Cambios y cancelaciones, con 24 horas de aviso.</p>
           <button class="btn mus" type="submit">Pagar $100 y apartar</button>
           <p class="msg" id="resMsg" role="status" aria-live="polite"></p>
         </div>
@@ -564,7 +604,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
               if(r.ok&&!/rejected|failed|cancel/i.test(st)){
                 if(brick){brick.unmount();brick=null}
                 box.hidden=true;ok.hidden=false;
-                $('okTxt').textContent='Recibimos tu anticipo de $100 para '+info.serv+' el '+fecha(info.date)+' a las '+hora(info.hora)+', en '+dom()+'. Folio '+ref+'. Mándanos este mensaje por WhatsApp y te confirmamos tu cita.';
+                $('okTxt').textContent='Recibimos tu anticipo de $100 para '+info.serv+' el '+fecha(info.date)+' a las '+hora(info.hora)+', en '+dom()+'. Folio '+ref+'. Mándanos este mensaje por WhatsApp y te confirmamos la hora. Si necesitas cambiarla, avísanos con 24 horas de anticipación.';
                 $('okWa').href=waLink(true,ref);
               }else{mpMsg.className='msg err';mpMsg.textContent='No se pudo cobrar la tarjeta. Revisa los datos o prueba con otra.'}
             })
