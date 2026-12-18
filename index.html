@@ -506,7 +506,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
     e.preventDefault();
     info={serv:$('rServ').value,name:$('rName').value.trim(),tel:$('rTel').value.replace(/\D/g,''),date:$('rDate').value,hora:$('rHora').value,calle:$('rCalle').value.trim(),col:$('rCol').value.trim(),ciudad:$('rCiudad').value,refs:$('rRefs').value.trim()};
     const miss=!info.serv?'el servicio':!info.name?'tu nombre':info.tel.length<10?'tu WhatsApp de 10 dígitos':!info.date?'el día':info.date<$('rDate').min?'un día a partir de mañana':!info.hora?'la hora':!info.calle?'tu calle y número':!info.col?'tu colonia':!info.ciudad?'tu ciudad':'';
-    if(miss){msg.textContent='Falta '+miss+'.';msg.className='msg err';return}
+    if(miss){msg.textContent=miss==='un día a partir de mañana'?'La reserva tiene que ser a partir de mañana.':'Falta '+miss+'.';msg.className='msg err';return}
     msg.textContent='';form.hidden=true;box.hidden=false;mpWa.hidden=true;
     $('mpTitle').textContent=info.serv+' · '+fecha(info.date)+', '+hora(info.hora);
     mpMsg.className='msg';mpMsg.textContent='Cargando el pago con tarjeta…';
