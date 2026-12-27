@@ -500,7 +500,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
         <div id="cardPaymentBrick_container" style="margin-top:10px"></div>
         <p class="msg" id="mpMsg" role="status" aria-live="polite"></p>
         <button class="btn line" type="button" id="mpBack" style="margin-top:6px">Cambiar mis datos</button>
-        <a class="btn mus" id="mpWa" hidden target="_blank" rel="noopener" style="margin-top:6px">Apartar por WhatsApp</a>
+        <a class="btn mus" id="mpWa" target="_blank" rel="noopener" style="margin-top:6px">Apartar por WhatsApp</a>
       </div>
       <div id="resOk" hidden>
         <h3>¡Tu día quedó apartado!</h3>
@@ -580,13 +580,13 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
     sc.onload=()=>window.MercadoPago?res():rej();sc.onerror=rej;document.head.appendChild(sc);
     setTimeout(()=>window.MercadoPago||rej(),12000);
   });
-  const fallback=t=>{mpMsg.textContent=t;mpMsg.className='msg err';mpWa.href=waLink(false);mpWa.hidden=false};
+  const fallback=t=>{mpMsg.textContent=t;mpMsg.className='msg err';mpWa.href=waLink(false)};
   form.addEventListener('submit',e=>{
     e.preventDefault();
     info={serv:$('rServ').value,name:$('rName').value.trim(),tel:$('rTel').value.replace(/\D/g,''),date:$('rDate').value,hora:$('rHora').value,calle:$('rCalle').value.trim(),col:$('rCol').value.trim(),ciudad:$('rCiudad').value,refs:$('rRefs').value.trim()};
     const miss=!info.serv?'el servicio':!info.name?'tu nombre':info.tel.length<10?'tu WhatsApp de 10 dígitos':!info.date?'el día':info.date<$('rDate').min?'un día a partir de mañana':!info.hora?'la hora':!info.calle?'tu calle y número':!info.col?'tu colonia':!info.ciudad?'tu ciudad':'';
     if(miss){msg.textContent=miss==='un día a partir de mañana'?'La reserva tiene que ser a partir de mañana.':'Falta '+miss+'.';msg.className='msg err';return}
-    msg.textContent='';form.hidden=true;box.hidden=false;mpWa.hidden=true;
+    msg.textContent='';form.hidden=true;box.hidden=false;mpWa.href=waLink(false);
     $('mpTitle').textContent=info.serv+' · '+fecha(info.date)+', '+hora(info.hora);
     mpMsg.className='msg';mpMsg.textContent='Cargando el pago con tarjeta…';
     const ref='n4u-'+Date.now();
